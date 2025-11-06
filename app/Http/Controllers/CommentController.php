@@ -17,12 +17,20 @@ class CommentController extends Controller
             'body' => ['required', 'string', 'max:1000'],
         ]);
 
-        Comment::create([
+        $comment = Comment::create([
             'user_id' => Auth::id(),
             'post_id' => $post->id,
             'body' => $validated['body'],
         ]);
-
+        if ($request->wantsJson()) {
+            $comment->load('user');
+            return response()->json([
+                'id' => (int) $comment->id,
+                'user_name' => $comment->user?->name ?? 'Pengguna',
+                'body' => $comment->body,
+                'created_human' => $comment->created_at->diffForHumans(),
+            ]);
+        }
         return back();
     }
 
