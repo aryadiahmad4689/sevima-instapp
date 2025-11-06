@@ -3,12 +3,10 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [\App\Http\Controllers\PostController::class, 'index'])->name('posts.index');
 
-// Public feed
-Route::get('/feed', [\App\Http\Controllers\PostController::class, 'index'])->name('posts.index');
+// Public feed alias
+Route::redirect('/feed', '/');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

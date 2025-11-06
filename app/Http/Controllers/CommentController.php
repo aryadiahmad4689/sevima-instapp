@@ -9,10 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class CommentController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
+    // Aksi komentar dikawal via route middleware
 
     public function store(Request $request, Post $post)
     {

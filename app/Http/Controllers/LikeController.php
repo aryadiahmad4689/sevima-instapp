@@ -8,10 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class LikeController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
+    // Aksi like/unlike dikawal via route middleware
 
     public function store(Post $post)
     {

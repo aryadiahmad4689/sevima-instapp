@@ -9,10 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
+    // Feed publik; aksi posting/hapus dilindungi via route middleware
 
     public function index()
     {
